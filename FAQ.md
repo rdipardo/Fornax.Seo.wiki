@@ -1,6 +1,4 @@
-# F.A.Q.
-
-## How do I reference Fornax.Seo from an F# script?
+## How do I reference Fornax.Seo from an F# script ? <a id="faq"></a>
 
 ### Version 0.1.1 and earlier
 
@@ -8,7 +6,7 @@
 
 **Note**
 The current release version at [nuget.org] will **not** work.
-[Read on](#what-do-you-mean-by-missing-or-incompatible-dll) to learn why.
+[Read on](#compatibility) to learn why.
 
 2. Reference the Fornax.Seo NuGet package, e.g.
 
@@ -27,13 +25,14 @@ open Fornax.Seo
 
 2. Check for a missing or incompatible dll inside the `_lib` folder. See [this related issue][] for additional hints.
 
-## What do you mean by "missing or incompatible dll"
+
+## What do you mean by "missing or incompatible dll" ? <a id="compatibility"></a>
 
 Installing fornax with `dotnet tool install fornax` fetches the current release version from [nuget.org], which bundles its own copy of the `Fornax.Core` assembly.
 
 This assembly's `FileVersion` property is `0.13.1`, the same as the fornax tool; another copy of `Fornax.Core.dll` that does not have the expected version number will be ignored, and the missing assembly will be reported by the cryptic `"couldn't find or load config"` error message.
 
-Also note that Nuget's fornax tool is a .Net Core 3.1 executable, so its dependencies target a .NET Core 3.1 runtime.
+Also note that NuGet's fornax tool is a .NET Core 3.1 executable, so its dependencies target a .NET Core 3.1 runtime.
 
 If your fornax project references an assembly built with a .NET 5 SDK, it will need at least F# 5.0 to run. 
 At the time of writing, fornax can't load such assemblies:
