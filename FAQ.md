@@ -1,12 +1,14 @@
 ## How do I reference Fornax.Seo from an F# script ? <a id="faq"></a>
 
-### Since version 1.0.0
+### Fornax 0.14.0 and later
 
-If your fornax tool was built [from source], simply follow the example in [the README], or go to steps 1-2 [below](#version-011-and-earlier).
+Simply follow the example in [the README]
 
-If you installed fornax from [nuget.org], your tool is a .NET Core 3.1 app, which means:
+### Earlier versions
 
-- Fornax.Seo can't be referenced as a NuGet package (a .NET 5 feature)
+Fornax versions prior to 0.14.0 target the .NET Core 3.1 runtime, which means:
+
+- Fornax.Seo can't be referenced as a NuGet package (a feature [introduced in .NET 5])
 
 - your scripts _**must**_ reference the file path to `Fornax.Seo.dll` on disk, like so:
 
@@ -17,14 +19,18 @@ If you installed fornax from [nuget.org], your tool is a .NET Core 3.1 app, whic
 	#r "../_lib/Fornax.Seo.dll"
 	```
 
-To make things easier, use MSBuild to copy all referenced assemblies to a local folder inside your project.
-
 **Note**
-This method can be used to make local copies of _any_ package's assets, as in [this example][heredocs.fsproj].
+
+The `fornax new` command is [currently][no-pack-ref] the _**only**_ practical way to make `Fornax.Core.dll` available for reference by file path
+
+> **Warning**
+> `fornax new` will raise an unhandled exception if run inside an existing project
+
+To keep `Fornax.Core.dll` out of version control, use MSBuild to copy all referenced assemblies to a local folder inside your project, as in [this example][heredocs.fsproj]:
 
 1. Create a `*.fsproj` file at the root of your project
 
-2. Reference a compatible version of the package, e.g.
+2. Reference a [compatible version](#compatibility) of the package, e.g.:
 
 	```xml
 	<Project Sdk="Microsoft.NET.Sdk">
@@ -36,7 +42,7 @@ This method can be used to make local copies of _any_ package's assets, as in [t
 	</Project>
 	```
 
-3. Make sure the `CopyLocalLockFileAssemblies` property is set to `true`:
+3. Make sure the [`CopyLocalLockFileAssemblies`] property is set to `true`:
 
 	```xml
 	<Project Sdk="Microsoft.NET.Sdk">
@@ -48,7 +54,8 @@ This method can be used to make local copies of _any_ package's assets, as in [t
 	</Project>
 	```
 
-4. When you run `dotnet build`, all referenced assemblies will appear in the folder that [$(OutputPath)] is pointing to, for example, running
+4. When you run `dotnet build`, all referenced assemblies will appear in the [$(OutputPath)] directory.
+   For example, running
 
 	```
 	dotnet build -o _lib
@@ -69,7 +76,7 @@ This method can be used to make local copies of _any_ package's assets, as in [t
 	```
 
 **Important**
-- The value of [$(OutputPath)] should be wherever fornax will look for assemblies
+- The [$(OutputPath)] directory should be wherever fornax will look for assemblies
 - Make sure fornax is ignoring build artifacts, like the `obj` and `bin` directories, e.g.
 
 	```fsharp
@@ -87,54 +94,25 @@ This method can be used to make local copies of _any_ package's assets, as in [t
 		true
 	```
 
+## What version of Fornax.Seo do I need ? <a id="compatibility"></a>
 
-### Version 0.1.1 and earlier
+That depends on your Fornax version and how you intend to reference the package assemblies.
+The following is a general guide.
 
-1. Build the fornax tool [from source] using a .NET 5 SDK.
+| Assembly reference mode |  Supported versions   |                       |
+| ----------------------: | :-------------------: | :-------------------: |
+|                         |        Fornax         |      Fornax.Seo       |
+|                         |                       |                       |
+| `#r "nuget:"`           |      >= 0.14.0        |          *            |
+| DLL file path           |   0.13.1, 0.14.0      |        1.0.0          |
 
-**Note**
-The current release version at [nuget.org] will **not** work.
-[Read on](#compatibility) to learn why.
+**Note** Fornax versions earlier than 0.13.1 have not been tested for compatibility
 
-2. Reference the Fornax.Seo NuGet package, e.g.
-
-~~~fsharp
-// loaders/globalloader.fsx
-
-#r "nuget: Fornax.Seo"
-
-open Fornax.Seo
-~~~
-
-
-## Why does running `fornax build` give the error message "couldn't find or load config" ?
-
-1. Make sure that `config.fsx` wasn't deleted from the root of your project directory
-
-2. Check for a missing or incompatible dll inside the `_lib` folder. See [this related issue][] for additional hints.
-
-
-## What do you mean by "missing or incompatible dll" ? <a id="compatibility"></a>
-
-Installing fornax with `dotnet tool install fornax` fetches the current release version from [nuget.org], which bundles its own copy of the `Fornax.Core` assembly.
-
-This assembly's `FileVersion` property is `0.13.1`, the same as the fornax tool; another copy of `Fornax.Core.dll` that does not have the expected version number will be ignored, and the missing assembly will be reported by the cryptic `"couldn't find or load config"` error message.
-
-Also note that NuGet's fornax tool is a .NET Core 3.1 executable, so its dependencies target a .NET Core 3.1 runtime.
-
-If your fornax project references an assembly built with a .NET 5 SDK, it will need at least F# 5.0 to run. 
-At the time of writing, fornax can't load such assemblies:
-
-```
-LOADER ERROR: Load Errors: [|input.fsx (1,1)-(1,1) interactive error Could not load file or assembly 'FSharp.Core, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'. Could not find or load a specific file. (0x80131621)|]
-```
-
-For now, you can work around this by building the fornax tool [from source].
 
 [the README]: https://github.com/rdipardo/Fornax.Seo#usage-example
-[nuget.org]: https://www.nuget.org/packages/Fornax/
-[this related issue]: https://github.com/fsharp/fssf-website/issues/3#issue-637450862
-[$(OutputPath)]: https://docs.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties?view=vs-2019
-[from source]: https://github.com/ionide/Fornax#build-process
+[introduced in .NET 5]: https://docs.microsoft.com/en-us/dotnet/fsharp/whats-new/fsharp-50#package-references-in-f-scripts
+[no-pack-ref]: https://github.com/ionide/Fornax/issues/70#issuecomment-633704876
+[$(OutputPath)]: https://docs.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties?view=vs-2022
+[`CopyLocalLockFileAssemblies`]: https://docs.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#copylocallockfileassemblies
 [heredocs.fsproj]: https://github.com/rdipardo/rdipardo.github.io/blob/2607e17e2539d4032b280d865fe4c205e7474ad6/heredocs.fsproj#L12
 
