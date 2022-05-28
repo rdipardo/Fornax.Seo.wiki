@@ -6,6 +6,10 @@ Simply follow the example in [the README]
 
 ### Earlier versions
 
+#### DEPRECATED
+
+> Since [Fornax 0.14.2], the Fornax.Core assembly is __*not*__ interchangeable
+
 Fornax versions prior to 0.14.0 target the .NET Core 3.1 runtime, which means:
 
 - Fornax.Seo can't be referenced as a NuGet package (a feature [introduced in .NET 5])
@@ -104,12 +108,16 @@ The following is a general guide.
 |                         |        Fornax         |      Fornax.Seo       |
 |                         |                       |                       |
 | `#r "nuget:"`           |      >= 0.14.0        |          *            |
-| DLL file path           |   0.13.1, 0.14.0      |        1.0.0          |
+| DLL file path           | 0.13.1 &#x2013; 0.14.1|        1.0.0          |
 
-**Note** Fornax versions earlier than 0.13.1 have not been tested for compatibility
+---
+**Notes**
+* Fornax.Seo 1.0.0 was the last version to support assembly file path referencing
+* Fornax versions earlier than 0.13.1 have not been tested for compatibility
 
 
 [the README]: https://github.com/rdipardo/Fornax.Seo#usage-example
+[Fornax 0.14.2]: https://github.com/ionide/Fornax/releases/tag/v0.14.2
 [introduced in .NET 5]: https://docs.microsoft.com/en-us/dotnet/fsharp/whats-new/fsharp-50#package-references-in-f-scripts
 [no-pack-ref]: https://github.com/ionide/Fornax/issues/70#issuecomment-633704876
 [$(OutputPath)]: https://docs.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties?view=vs-2022
