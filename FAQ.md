@@ -30,7 +30,7 @@ The `fornax new` command is [currently][no-pack-ref] the _**only**_ practical wa
 > **Warning**
 > `fornax new` will raise an unhandled exception if run inside an existing project
 
-To keep `Fornax.Core.dll` out of version control, use MSBuild to copy all referenced assemblies to a local folder inside your project, as in [this example][heredocs.fsproj]:
+To keep `Fornax.Core.dll` out of version control, use MSBuild to copy all referenced assemblies to a local folder inside your project, like so:
 
 1. Create a `*.fsproj` file at the root of your project
 
@@ -122,5 +122,4 @@ The following is a general guide.
 [no-pack-ref]: https://github.com/ionide/Fornax/issues/70#issuecomment-633704876
 [$(OutputPath)]: https://docs.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties?view=vs-2022
 [`CopyLocalLockFileAssemblies`]: https://docs.microsoft.com/en-us/dotnet/core/project-sdk/msbuild-props#copylocallockfileassemblies
-[heredocs.fsproj]: https://github.com/rdipardo/rdipardo.github.io/blob/2607e17e2539d4032b280d865fe4c205e7474ad6/heredocs.fsproj#L12
 
