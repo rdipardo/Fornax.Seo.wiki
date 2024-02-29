@@ -15,7 +15,7 @@ Make sure the `generate_load_scripts` option is set to `true`, e.g.
 # paket.dependencies
 
 source https://api.nuget.org/v3/index.json
-framework: net6.0, netstandard2.0, netstandard2.1
+framework: net8.0, netstandard2.0, netstandard2.1
 generate_load_scripts: true
 storage: none
 
@@ -29,16 +29,15 @@ Run `dotnet paket install`, then load the `Fornax.Seo.fsx` [helper script] to ex
 
 ~~~fsharp
 // loaders/globalloader.fsx
-#load @"../.paket/load/net6.0/Fornax.Seo.fsx"
+#load @"../.paket/load/net8.0/Fornax.Seo.fsx"
 
 open Fornax.Seo
 // . . .
 ~~~
 
-**Note**
-
-Installing Fornax.Seo 1.2.0 or later will *also* generate a `Fornax.Core.fsx` load script.
-This is *not* the case with versions of Fornax.Seo *before* 1.2.0.
+> [!Note]
+> Installing Fornax.Seo 1.2.0 or later will *also* generate a `Fornax.Core.fsx` load script.
+> This is *not* the case with versions of Fornax.Seo *before* 1.2.0.
 
 
 #### Using NuGet package references (.NET 5+)
@@ -71,9 +70,7 @@ Fornax versions prior to 0.14.0 target the .NET Core 3.1 runtime, which means:
 	#r "../_lib/Fornax.Seo.dll"
 	```
 
-**Note**
-
-> **Warning**
+> [!Warning]
 > `fornax new` will raise an unhandled exception if run inside an existing project
 
 To keep `Fornax.Core.dll` out of version control, use MSBuild to copy all referenced assemblies to a local folder inside your project, like so:
@@ -125,9 +122,9 @@ To keep `Fornax.Core.dll` out of version control, use MSBuild to copy all refere
 	└──  . . .
 	```
 
-**Important**
-- The [$(OutputPath)] directory should be wherever fornax will look for assemblies
-- Make sure fornax is ignoring build artifacts, like the `obj` and `bin` directories, e.g.
+> [!Important]
+> - The [$(OutputPath)] directory should be wherever fornax will look for assemblies
+> - Make sure fornax is ignoring build artifacts, like the `obj` and `bin` directories, e.g.
 
 	```fsharp
 	// config.fsx
