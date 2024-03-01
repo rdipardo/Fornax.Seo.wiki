@@ -125,21 +125,14 @@ To keep `Fornax.Core.dll` out of version control, use MSBuild to copy all refere
 > [!Important]
 > - The [$(OutputPath)] directory should be wherever fornax will look for assemblies
 > - Make sure fornax is ignoring build artifacts, like the `obj` and `bin` directories, e.g.
-
-	```fsharp
-	// config.fsx
-	let staticPredicate (projectRoot: string, page: string) =
-	    let ext = Path.GetExtension page
-	    if page.Contains "_public" ||
-	       page.Contains "bin" || // <-- important
-	       page.Contains "obj" || // <-- important
-	       //
-	       ext = ".fsx"
-	    then
-		false
-	    else
-		true
-	```
+>
+>	```fsharp
+>	// config.fsx
+>	let staticPredicate (_, page: string) =
+>	    page.Contains "_public" ||
+>	    page.Contains "bin" || // <-- important
+>	    page.Contains "obj"    // <-- important
+>	```
 
 ## What version of Fornax.Seo do I need? <a id="compatibility"></a>
 
